@@ -4,20 +4,21 @@ services:
     # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:sha-b4493de892ef1eadad15b8d3b47e7051213f420d
     restart: no # unless-stopped
 
-    volumes:
-      - ./pdfs:/app/pdfs:z  # :z for SELinux systems
-
     environment:
       DB_TYPE: oracle
       DB_CONNECT_STRING: fedora-w540/FREEPDB1
       DB_USER: system
       DB_PASSWORD: DeinSicheresPasswort123
-
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
     # No ports exposed to host, only internal port 3000
 
     deploy:
       replicas: 4
       endpoint_mode: dnsrr
+
+    depends_on:
+      - redis
 
 
   # web-rmr-pdfs-dev:
@@ -39,6 +40,40 @@ services:
   #   # environment:
   #   #   - NODE_ENV=production
 
+
+  # worker:
+  #   image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:latest
+  #   # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:sha-122509182db1510277542e7eb5fd8240dfede143
+  #   restart: unless-stopped
+  # 
+  #   volumes:
+  #     - ./pdfs:/app/pdfs:z  # :z for SELinux systems
+  #
+  #   environment:
+  #     DB_TYPE: oracle
+  #     DB_CONNECT_STRING: fedora-w540/FREEPDB1
+  #     DB_USER: system
+  #     DB_PASSWORD: DeinSicheresPasswort123
+  #     REDIS_HOST: redis
+  #
+  #   # No ports exposed to host, only internal port 3000
+  #
+  #   depends_on:
+  #     - redis
+  #
+  #   deploy:
+  #     replicas: 4
+  #     endpoint_mode: dnsrr
+
+  redis:
+    image: redis:alpine
+    container_name: redis
+
+    restart: unless-stopped
+    # ports:
+    #   - "6379:6379"
+    # volumes:
+      # - ./redis:/data
 
   nginx-proxy:
     image: nginx:alpine
