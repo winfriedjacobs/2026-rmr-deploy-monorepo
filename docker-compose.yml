@@ -53,7 +53,7 @@ services:
     restart: unless-stopped
 
     volumes:
-      - ./pdfs:/app/apps/worker/pdfs:z  # :z for SELinux systems
+      - pdfs:/app/apps/worker/pdfs:z  # :z for SELinux systems
 
     environment:
       DB_TYPE: oracle
@@ -87,5 +87,15 @@ services:
       - "8000:80"
     volumes:
       - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - pdfs:/app/apps/worker/pdfs:ro   # or: :z   # :z for SELinux systems
     depends_on:
       - web-rmr-pdfs-prod
+
+volumes:
+  pdfs:
+    driver: local
+    driver_opts:
+      type: none
+      o: bind
+      device: ./pdfs
+
