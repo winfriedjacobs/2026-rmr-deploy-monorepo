@@ -11,6 +11,9 @@ services:
       DB_PASSWORD: DeinSicheresPasswort123
       REDIS_HOST: redis
       REDIS_PORT: 6379
+    # env_file:
+    #   - .env.production
+
     # No ports exposed to host, only internal port 3000
 
     deploy:
@@ -31,39 +34,42 @@ services:
   #     - ./sdm_backend_4a.sqlite3:/app/sdm_backend_4a.sqlite3:z  # :z for SELinux systems
 
   #   environment:
+  #   #   - NODE_ENV=production
   #     DB_TYPE: sqlite
   #     DB_PATH: sdm_backend_4a.sqlite3
-
+  #   # env_file:
+  #   #   - .env.production
   #   ports:
   #     - "8000:3000"
   #   # Optional: Add environment variables if the image requires them
   #   # environment:
-  #   #   - NODE_ENV=production
-
-
-  # worker:
-  #   image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:latest
-  #   # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:sha-122509182db1510277542e7eb5fd8240dfede143
-  #   restart: unless-stopped
-  # 
-  #   volumes:
-  #     - ./pdfs:/app/pdfs:z  # :z for SELinux systems
-  #
-  #   environment:
-  #     DB_TYPE: oracle
-  #     DB_CONNECT_STRING: fedora-w540/FREEPDB1
-  #     DB_USER: system
-  #     DB_PASSWORD: DeinSicheresPasswort123
-  #     REDIS_HOST: redis
-  #
-  #   # No ports exposed to host, only internal port 3000
   #
   #   depends_on:
   #     - redis
-  #
-  #   deploy:
-  #     replicas: 4
-  #     endpoint_mode: dnsrr
+
+  worker:
+    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:latest
+    # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:sha-122509182db1510277542e7eb5fd8240dfede143
+    restart: unless-stopped
+
+    volumes:
+      - ./pdfs:/app/apps/worker/pdfs:z  # :z for SELinux systems
+
+    environment:
+      DB_TYPE: oracle
+      DB_CONNECT_STRING: fedora-w540/FREEPDB1
+      DB_USER: system
+      DB_PASSWORD: DeinSicheresPasswort123
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+
+    # No ports exposed to host, only internal port 3000
+    depends_on:
+      - redis
+
+    deploy:
+      replicas: 4
+      endpoint_mode: dnsrr
 
   redis:
     image: redis:alpine
