@@ -2,9 +2,12 @@ services:
   web-rmr-pdfs-prod:
     image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:latest
     # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:sha-b4493de892ef1eadad15b8d3b47e7051213f420d
+    pull_policy: always
+
     restart: no # unless-stopped
 
     environment:
+      # - NODE_ENV=production
       DB_TYPE: oracle
       DB_CONNECT_STRING: fedora-w540/FREEPDB1
       DB_USER: system
@@ -26,15 +29,11 @@ services:
 
   # web-rmr-pdfs-dev:
   #   image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:main
-  #   container_name: web-rmr-pdfs-dev
+  #   pull_policy: always
   #   # restart: no # unless-stopped
 
-  #   volumes:
-  #     - ./pdfs:/app/pdfs:z  # :z for SELinux systems
-  #     - ./sdm_backend_4a.sqlite3:/app/sdm_backend_4a.sqlite3:z  # :z for SELinux systems
-
   #   environment:
-  #   #   - NODE_ENV=production
+  #     # - NODE_ENV=production
   #     DB_TYPE: sqlite
   #     DB_PATH: sdm_backend_4a.sqlite3
   #   # env_file:
