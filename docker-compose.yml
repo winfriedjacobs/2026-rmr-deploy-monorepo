@@ -1,32 +1,4 @@
 services:
-  web-rmr-pdfs-prod:
-    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:latest
-    # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:sha-b4493de892ef1eadad15b8d3b47e7051213f420d
-    pull_policy: always
-
-    restart: no # unless-stopped
-
-    environment:
-      # - NODE_ENV=production
-      DB_TYPE: oracle
-      DB_CONNECT_STRING: fedora-w540/FREEPDB1
-      DB_USER: system
-      DB_PASSWORD: DeinSicheresPasswort123
-      REDIS_HOST: redis
-      REDIS_PORT: 6379
-    # env_file:
-    #   - .env.production
-
-    # No ports exposed to host, only internal port 3000
-
-    deploy:
-      replicas: 4
-      endpoint_mode: dnsrr
-
-    depends_on:
-      - redis
-
-
   # web-rmr-pdfs-dev:
   #   image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:main
   #   pull_policy: always
@@ -40,20 +12,44 @@ services:
   #   #   - .env.production
   #   ports:
   #     - "8000:3000"
-  #   # Optional: Add environment variables if the image requires them
-  #   # environment:
-  #
-  #   depends_on:
-  #     - redis
+
+
+  web-rmr-pdfs-prod:
+    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:latest
+    pull_policy: always
+    restart: unless-stopped
+    environment:
+      # - NODE_ENV=production
+      DB_TYPE: oracle
+      DB_CONNECT_STRING: fedora-w540/FREEPDB1
+      DB_USER: system
+      DB_PASSWORD: DeinSicheresPasswort123
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+    # env_file:
+    #   - .env.production
+    # No ports exposed to host, only internal port 3000
+    healthcheck:
+      test: ["CMD-SHELL", "bun -e \"fetch('http://localhost:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    # extra_hosts:  ## seems to not work under Fedora due to firewall problems, but works when commented out
+    # - "fedora-w540:host-gateway"
+    deploy:
+      replicas: 4
+    depends_on:
+      - redis
 
   worker:
+    # #  Run as root to support Podman rootless (maps to host user), comment out when using Docker
+    # user: root
     image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:latest
-    # image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:sha-122509182db1510277542e7eb5fd8240dfede143
+    pull_policy: always
     restart: unless-stopped
-
     volumes:
       - pdfs:/app/apps/worker/pdfs:z  # :z for SELinux systems
-
     environment:
       DB_TYPE: oracle
       DB_CONNECT_STRING: fedora-w540/FREEPDB1
@@ -61,34 +57,35 @@ services:
       DB_PASSWORD: DeinSicheresPasswort123
       REDIS_HOST: redis
       REDIS_PORT: 6379
-
-    # No ports exposed to host, only internal port 3000
+    # env_file:
+    #   - .env.production
+    # extra_hosts:  ## seems to not work under Fedora due to firewall problems, but works when commented out
+    # - "fedora-w540:host-gateway"
+    deploy:
+      replicas: 1
     depends_on:
       - redis
 
-    deploy:
-      replicas: 4
-      endpoint_mode: dnsrr
-
   redis:
-    image: redis:alpine
-    container_name: redis
-
+    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/redis:latest
+    pull_policy: always
     restart: unless-stopped
     # ports:
     #   - "6379:6379"
     # volumes:
-      # - ./redis:/data
+    #   - ./redis:/data
 
   nginx-proxy:
-    image: nginx:alpine
+    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/nginx-proxy:latest
+    pull_policy: always
+    restart: unless-stopped
     ports:
       - "8000:80"
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
       - pdfs:/app/apps/worker/pdfs:ro   # or: :z   # :z for SELinux systems
     depends_on:
-      - web-rmr-pdfs-prod
+      web-rmr-pdfs-prod:
+        condition: service_healthy
 
 volumes:
   pdfs:
