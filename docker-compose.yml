@@ -62,7 +62,7 @@ services:
     # extra_hosts:  ## seems to not work under Fedora due to firewall problems, but works when commented out
     # - "fedora-w540:host-gateway"
     deploy:
-      replicas: 1
+      replicas: 2
     depends_on:
       - redis
 
