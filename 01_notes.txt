@@ -20,6 +20,10 @@ You can pull the latest image using the following command:
 docker pull ghcr.io/winfriedjacobs/2026-rmr-pdfreports:main
 ```
 
+---
+ANN.: "podman pull", "podman compose pull", "docker pull" and "docker compose pull" get the credentials from the file ~/.docker/config.json .
+---
+
 #### Details:
 - **Registry**: `ghcr.io`
 - **Repository**: `winfriedjacobs/2026-rmr-pdfreports`
