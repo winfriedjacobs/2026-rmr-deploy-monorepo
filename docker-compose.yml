@@ -81,8 +81,11 @@ services:
     restart: unless-stopped
     ports:
       - "8000:80"
+      - "8443:443"
     volumes:
-      - pdfs:/app/apps/worker/pdfs:ro   # or: :z   # :z for SELinux systems
+      - pdfs:/app/apps/worker/pdfs:ro,z   # :ro for read-only, :z for SELinux systems
+      - ./nginx/ssl:/etc/nginx/ssl:ro,z   # :ro for read-only, :z for SELinux systems
+
     depends_on:
       web-rmr-pdfs-prod:
         condition: service_healthy
