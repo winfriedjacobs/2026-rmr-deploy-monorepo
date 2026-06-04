@@ -18,6 +18,8 @@ services:
     image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:latest
     pull_policy: always
     restart: unless-stopped
+    volumes:
+      - ./web_assets:/app/apps/web-rmr-pdfs/assets  # for credentials.yml
     environment:
       # - NODE_ENV=production
       DB_TYPE: oracle
