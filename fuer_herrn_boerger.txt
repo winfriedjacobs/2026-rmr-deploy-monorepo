@@ -1,0 +1,27 @@
+
+# dies hier als Umgebungsvariable speichern: (for repository read access)
+export RMR_REPO_PAT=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
+
+# Repository klonen:
+git clone https://$RMR_REPO_PAT@github.com/winfriedjacobs/2026-rmr-deploy-monorepo
+
+
+
+# dies hier als Umgebungsvariable speichern:(für docker login / package)
+export RMR_PACKAGE_PAT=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
+
+
+# beim Container registry-Dienst unter ghcr.io anmelden:
+# (wenn erfolgreich wird das für spätere Verwendung unter ~/.docker/config.json gespeichert
+echo $RMR_PACKAGE_PAT | docker login ghcr.io -u winfriedjacobs --password-stdin
+
+# neueste Docker images herunterladen:
+
+docker compose pull
+
+
+# Applikation starten (führt immer auch ein "pull" aus, ist so definiert in 'docker-compose.yml'
+
+docker compose up 
+
+

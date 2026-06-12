@@ -1,10 +1,21 @@
 ### Anleitung hier: 
 - https://docs.github.com/de/packages/working-with-a-github-packages-registry/working-with-the-container-registry
 
-Melde dich mit der CLI für deinen Containertyp beim Container registry-Dienst unter ghcr.io an.
+Melde dich mit der CLI für deinen Containertyp beim Container registry-Dienst unter ghcr.io an:
 
 ```
-echo $RMR_PACKAGE_PAT | docker login ghcr.io -u USERNAME --password-stdin
+echo $RMR_PACKAGE_PAT | docker login ghcr.io -u winfriedjacobs --password-stdin
+```
+
+- WARNING! Your credentials are stored unencrypted in '/home/winfried/.docker/config.json'.
+- Configure a credential helper to remove this warning. See
+- https://docs.docker.com/go/credential-store/
+
+
+(Vorher:) Repository klonen:
+
+```
+git clone https://$RMR_PACKAGE_PAT_2@github.com/winfriedjacobs/2026-rmr-deploy-monorepo
 ```
 
 
