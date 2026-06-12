@@ -8,8 +8,7 @@ echo $RMR_PACKAGE_PAT | docker login ghcr.io -u winfriedjacobs --password-stdin
 ```
 
 - WARNING! Your credentials are stored unencrypted in '/home/winfried/.docker/config.json'.
-- Configure a credential helper to remove this warning. See
-- https://docs.docker.com/go/credential-store/
+- Configure a credential helper to remove this warning. See https://docs.docker.com/go/credential-store/
 
 
 (Vorher:) Repository klonen:
