@@ -1,4 +1,6 @@
 
+# (A) das Repository klonen
+
 # dies hier als Umgebungsvariable speichern: (for repository read access)
 export RMR_REPO_PAT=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
 
@@ -6,6 +8,11 @@ export RMR_REPO_PAT=github_pat_11ABIROOA0lb8Sgp3tS1R9_EYJEe1N5DoZdAT4uPn09JraDMR
 git clone https://$RMR_REPO_PAT@github.com/winfriedjacobs/2026-rmr-deploy-monorepo
 
 
+# in das neue, geklonte Verzeichnis wechseln:
+cd 2026-rmr-deploy-monorepo
+
+
+# (B) Das Docker-Compose-Setup starten
 
 # dies hier als Umgebungsvariable speichern:(für docker login / package)
 export RMR_PACKAGE_PAT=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
@@ -15,8 +22,8 @@ export RMR_PACKAGE_PAT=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
 # (wenn erfolgreich wird das für spätere Verwendung unter ~/.docker/config.json gespeichert
 echo $RMR_PACKAGE_PAT | docker login ghcr.io -u winfriedjacobs --password-stdin
 
-# neueste Docker images herunterladen:
 
+# neueste Docker images herunterladen:
 docker compose pull
 
 
