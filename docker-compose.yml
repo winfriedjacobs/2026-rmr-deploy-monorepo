@@ -19,7 +19,12 @@ services:
     pull_policy: always
     restart: unless-stopped
     volumes:
-      - ./web_assets:/app/apps/web-rmr-pdfs/assets  # for credentials.yml
+      - ./web_assets/credentials.yml:/app/apps/web-rmr-pdfs/assets/credentials.yml:ro,z  # :ro for read-only, :z for SELinux systems
+        # Here we inject credentials.yml "from outside"
+        #  We don not mount the whole directory (./web_assets:/app/apps/web-rmr-pdfs/assets), because it contains
+        #  the subdirectory "fonts" from the docker build, which would be shadowed by the mounted directory if the whole directory is mounted
+
+
     environment:
       # - NODE_ENV=production
       DB_TYPE: oracle
