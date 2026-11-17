@@ -1,1 +1,0 @@
-var e={messtyp:(e,t)=>[e,t],messtyp_region:(e,t,n)=>[e,t||`xxx`,`region`,n||`xxx`],messtyp_range:(e,t)=>[e,t.messtyp||`xxx`,`range`,t.von,t.bis,`fromDate`,t.fromDate||``]};export{e as t};

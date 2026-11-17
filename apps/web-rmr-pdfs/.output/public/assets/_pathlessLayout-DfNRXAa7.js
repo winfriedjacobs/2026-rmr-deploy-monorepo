@@ -1,1 +1,0 @@
-import{t as e}from"./jsx-runtime-Cx0BB4qO.js";import{on as t}from"./index-C6jHzqWX.js";var n=e();function r(){return(0,n.jsxs)(`div`,{className:`p-2`,children:[(0,n.jsx)(`div`,{className:`border-b`,children:`I'm a layout`}),(0,n.jsx)(`div`,{children:(0,n.jsx)(t,{})})]})}export{r as component};
