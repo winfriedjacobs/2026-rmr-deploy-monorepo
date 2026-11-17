@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-DAs1UGHr.js";import{t}from"./NotFound-ChtXv6iF.js";var n=e(),r=()=>(0,n.jsx)(t,{children:`User not found`});export{r as notFoundComponent};

@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "composite": true,
+    "declaration": true,
+
+    "target": "ES2020",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["bun-types"],
+    "lib": ["ESNext"],
+
+    "allowImportingTsExtensions": true,
+    "noEmit": true,
+
+    "paths": {
+      "@/*": ["./*"],
+      "~/*": ["./src/*"],
+      "@apps/backend/*": ["../backend/src/*"],
+      "@apps/web/*": ["../web/src/*"],
+      "@apps/web-rmr-pdfs/*": ["../web-rmr-pdfs/src/*"],
+      "@apps/worker/*": ["./src/*"],
+      "@packages/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["src/**/*"],
+  "references": [
+    {
+      "path": "../../packages/shared"
+    }
+  ]
+}

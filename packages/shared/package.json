@@ -1,0 +1,21 @@
+{
+  "name": "@packages/shared",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "vite --port 3000",
+    "start": "vite --port 3000",
+    "build": "tsc || true",
+    "serve": "vite preview",
+    "test": "vitest run",
+    "format": "biome format --write .",
+    "check": "biome check --write .",
+    "lint": "biome lint .",
+    "lint:write": "biome lint --write ."
+  },
+  "dependencies": {
+    "@biomejs/biome": "^2.4.13",
+    "ix": "^7.0.0"
+  }
+}

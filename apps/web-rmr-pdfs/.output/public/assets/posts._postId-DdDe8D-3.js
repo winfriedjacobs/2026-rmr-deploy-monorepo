@@ -1,0 +1,1 @@
+import{t as e}from"./PostError-CKn-ZFuE.js";var t=e;export{t as errorComponent};

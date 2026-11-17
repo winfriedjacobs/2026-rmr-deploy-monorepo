@@ -1,0 +1,58 @@
+{
+  "name": "@apps/worker",
+  "nameOrig": "rmr-pdf-creation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/pdfCreation/index.js",
+  "author": "Winfried Jacobs <github@winfried-jacobs.de>",
+  "license": "proprietary",
+  "dependencies": {
+    "@packages/shared": "*",
+    "dateformat": "^3.0.3",
+    "dayjs": "^1.11.19",
+    "digest-stream": "^2.0.0",
+    "fs-extra": "^7.0.1",
+    "hasha": "^5.0.0",
+    "ix": "^7.0.0",
+    "lodash": "^4.17.15",
+    "oracledb": "^6.10.0",
+    "pdfmake": "^0.3.8",
+    "pdfmake-wrapper": "^2.1.3"
+  },
+  "devDependencies": {
+    "@babel/cli": "^7.5.5",
+    "@babel/core": "^7.5.5",
+    "@babel/node": "^7.5.5",
+    "@babel/plugin-proposal-class-properties": "^7.5.5",
+    "@babel/polyfill": "^7.4.4",
+    "@babel/preset-env": "^7.5.5",
+    "@babel/register": "^7.4.4",
+    "@biomejs/biome": "^2.4.13",
+    "@types/bun": "latest",
+    "@types/fs-extra": "^11.0.4",
+    "@types/lodash": "^4.17.21",
+    "@types/node": "latest",
+    "@types/oracledb": "^6.10.2",
+    "@types/pdfmake": "^0.3.3",
+    "babel-preset-env": "^1.7.0",
+    "bun-types": "^1.3.5",
+    "ts-node-dev": "latest",
+    "typescript": "latest"
+  },
+  "scripts": {
+    "dev": "bun src/index.ts",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "lint:write": "biome lint --write .",
+    "check": "biome check --write .",
+    "typecheck": "tsc --noEmit -p src/",
+    "build": "(bun build --outfile=dist/index.js --target=bun --minify src/index.ts || true)",
+    "start": "bun dist/index.js",
+    "queue:job": "bun src/queue_job.ts",
+    "queue:worker": "bun src/queue_worker.ts"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "composite": true,
+    "declaration": true,
+    "paths": {
+      "@apps/backend/*": ["apps/backend/src/*"],
+      "@apps/web/*": ["apps/web/src/*"],
+      "@apps/web-rmr-pdfs/*": ["apps/web-rmr-pdfs/src/*"],
+      "@apps/worker/*": ["apps/worker/src/*"],
+      "@packages/shared/*": ["packages/shared/src/*"]
+    }
+  }
+}

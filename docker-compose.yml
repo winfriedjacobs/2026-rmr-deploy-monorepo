@@ -1,22 +1,25 @@
 services:
   # web-rmr-pdfs-dev:
-  #   image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:main
-  #   pull_policy: always
-  #   # restart: no # unless-stopped
-
+  #   build:
+  #     context: .
+  #     dockerfile: apps/web-rmr-pdfs/Dockerfile
+  #   volumes:
+  #     - ./sdm_backend_4a.sqlite3:/app/sdm_backend_4a.sqlite3:z  # :z for SELinux systems
   #   environment:
-  #     # - NODE_ENV=production
-  #     DB_TYPE: sqlite
-  #     DB_PATH: sdm_backend_4a.sqlite3
+  #     NODE_ENV=production  # todo: do we need this?
+  #     DB_TYPE=sqlite
+  #     DB_PATH=/app/data/db.sqlite
+  #     REDIS_HOST: redis
+  #     REDIS_PORT: 6379
   #   # env_file:
-  #   #   - .env.production
+  #   #   - .env.development
   #   ports:
   #     - "8000:3000"
 
-
   web-rmr-pdfs-prod:
-    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/web-rmr-pdfs:latest
-    pull_policy: always
+    build:
+      context: .
+      dockerfile: apps/web-rmr-pdfs/Dockerfile
     restart: unless-stopped
     volumes:
       - ./web_assets/credentials.yml:/app/apps/web-rmr-pdfs/assets/credentials.yml:ro,z  # :ro for read-only, :z for SELinux systems
@@ -24,9 +27,8 @@ services:
         #  We don not mount the whole directory (./web_assets:/app/apps/web-rmr-pdfs/assets), because it contains
         #  the subdirectory "fonts" from the docker build, which would be shadowed by the mounted directory if the whole directory is mounted
 
-
     environment:
-      # - NODE_ENV=production
+      TZ: Europe/Berlin
       DB_TYPE: oracle
       # DB_CONNECT_STRING: fedora-w540/FREEPDB1
       DB_CONNECT_STRING: fedora-t590/FREEPDB1
@@ -38,7 +40,8 @@ services:
     #   - .env.production
     # No ports exposed to host, only internal port 3000
     healthcheck:
-      test: ["CMD-SHELL", "bun -e \"fetch('http://localhost:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
+      # test on endpoint "/login" , not on "/", because "/" does a redirect when not authenticated, and "/login" does not
+      test: ["CMD-SHELL", "bun -e \"fetch('http://localhost:3000/login').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))\""]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -53,12 +56,14 @@ services:
   worker:
     # #  Run as root to support Podman rootless (maps to host user), comment out when using Docker
     # user: root
-    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/worker:latest
-    pull_policy: always
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
     restart: unless-stopped
     volumes:
-      - pdfs:/app/apps/worker/pdfs:z  # :z for SELinux systems
+      - pdfs:/app/apps/worker/pdfs:z   # :z for SELinux systems
     environment:
+      TZ: Europe/Berlin
       DB_TYPE: oracle
       # DB_CONNECT_STRING: fedora-w540/FREEPDB1
       DB_CONNECT_STRING: fedora-t590/FREEPDB1
@@ -71,22 +76,20 @@ services:
     # extra_hosts:  ## seems to not work under Fedora due to firewall problems, but works when commented out
     # - "fedora-w540:host-gateway"
     deploy:
-      replicas: 2
+      replicas: 1
     depends_on:
       - redis
 
   redis:
-    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/redis:latest
-    pull_policy: always
+    image: redis:alpine
     restart: unless-stopped
-    # ports:
-    #   - "6379:6379"
+    ports:
+      - "6379:6379"
     # volumes:
     #   - ./redis:/data
 
   nginx-proxy:
-    image: ghcr.io/winfriedjacobs/2026-rmr-monorepo/nginx-proxy:latest
-    pull_policy: always
+    build: ./nginx
     restart: unless-stopped
     ports:
       - "8000:80"
@@ -94,7 +97,6 @@ services:
     volumes:
       - pdfs:/app/apps/worker/pdfs:ro,z   # :ro for read-only, :z for SELinux systems
       - ./nginx/ssl:/etc/nginx/ssl:ro,z   # :ro for read-only, :z for SELinux systems
-
     depends_on:
       web-rmr-pdfs-prod:
         condition: service_healthy
@@ -106,4 +108,3 @@ volumes:
       type: none
       o: bind
       device: ./pdfs
-

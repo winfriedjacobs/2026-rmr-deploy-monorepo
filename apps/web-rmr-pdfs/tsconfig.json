@@ -1,0 +1,26 @@
+{
+  "include": ["**/*.ts", "**/*.tsx"],
+  "compilerOptions": {
+    "strict": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "lib": ["DOM", "DOM.Iterable", "ES2025"],
+    "isolatedModules": true,
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "target": "ES2022",
+    "allowJs": true,
+    "forceConsistentCasingInFileNames": true,
+    "paths": {
+      "~/*": ["./src/*"],
+      "@apps/backend/*": ["../backend/src/*"],
+      "@apps/web/*": ["../web/src/*"],
+      "@apps/web-rmr-pdfs/*": ["./src/*"],
+      "@apps/worker/*": ["../worker/src/*"],
+      "@packages/shared/*": ["../../packages/shared/src/*"]
+    },
+    "noEmit": true
+  }
+}

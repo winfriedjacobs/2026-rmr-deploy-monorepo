@@ -1,0 +1,1 @@
+import{t as e}from"./PostError-B0jz04il.js";var t=e;export{t as errorComponent};

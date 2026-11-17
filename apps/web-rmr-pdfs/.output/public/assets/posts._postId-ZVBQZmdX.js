@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-Cx0BB4qO.js";import{an as t}from"./index-C6jHzqWX.js";var n=e(),r=()=>(0,n.jsx)(t,{children:`Post not found`});export{r as notFoundComponent};

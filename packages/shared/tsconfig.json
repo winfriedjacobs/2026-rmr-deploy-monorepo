@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "composite": true,
+    "declaration": true,
+
+    "target": "ES2020",
+    "module": "CommonJS",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "types": ["node", "bun"],
+    "paths": {
+      "@apps/backend/*": ["../../apps/backend/src/*"],
+      "@apps/web/*": ["../../apps/web/src/*"],
+      "@apps/web-rmr-pdfs/*": ["../../apps/web-rmr-pdfs/src/*"],
+      "@apps/worker/*": ["../../apps/worker/src/*"],
+      "@packages/shared/*": ["./src/*"]
+    }
+  },
+  "include": ["src/**/*"]
+}

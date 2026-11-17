@@ -1,0 +1,1 @@
+var e=`./pdfs`,t=`${e}/messprotokolle`,n=`${e}/listen-nullwerte`,r=`${e}/listen-messwerte`,i=`/download`,a=`/messprotokolle/blanko`;export{t as a,n as i,a as n,r,i as t};
