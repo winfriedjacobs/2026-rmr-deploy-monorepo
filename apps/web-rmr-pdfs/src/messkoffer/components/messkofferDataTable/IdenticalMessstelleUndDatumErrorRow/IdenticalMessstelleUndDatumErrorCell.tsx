@@ -175,6 +175,9 @@ function MyDialogContent({
         >
           Auswahl übernehmen
         </DialogClose>
+        <DialogClose render={<Button variant="outline" />}>
+          Abbrechen
+        </DialogClose>
       </DialogFooter>
     </DialogContent>
   );

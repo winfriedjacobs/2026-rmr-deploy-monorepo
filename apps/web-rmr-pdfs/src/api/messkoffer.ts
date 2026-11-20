@@ -125,10 +125,9 @@ export const serverFnReplaceDmsMessungHavingSameIdenticalMessstelleAndMessdatumU
         IsowertUmfangsdehnung1: selectMessung.IsowertUmfangsdehnung1,
         IsowertUmfangsdehnung4: selectMessung.IsowertUmfangsdehnung1,
         NullwertMessdatum: nullwerteDMSOriginal.Messdatum,
-
-        // "Mess-Anlass":  selectMessung["Mess-Anlass"]  does not exist,
-        // KriteriumPressung:  todo: soll das berechnet und gespeichert werden?
-        // KriteriumZerrung: todo: soll das berechnet und gespeichert werden?
+        // "Mess-Anlass":  selectMessung["Mess-Anlass"]  does not exist
+        KriteriumPressung: nullwerteDMSOriginal.KriteriumPressung,
+        KriteriumZerrung: nullwerteDMSOriginal.KriteriumZerrung,
 
         Grad1: 45,
         Grad2: 135,
