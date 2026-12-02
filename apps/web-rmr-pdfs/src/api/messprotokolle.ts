@@ -5,7 +5,7 @@ import { createServerFn } from "@tanstack/react-start";
 import _ from "lodash";
 import { authMiddleware } from "~/api/authenticate/authMiddleware";
 
-export const fetchMessungenServerFn = createServerFn()
+export const fetchMessungenServerFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     ({
@@ -32,7 +32,7 @@ export const fetchMessungenServerFn = createServerFn()
     return await dbService.fetchMessungenFromDb(messtyp, messstelle);
   });
 
-export const fetchProtokolleMessstellenForRegionServerFn = createServerFn()
+export const fetchProtokolleMessstellenForRegionServerFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     ({

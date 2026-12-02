@@ -94,6 +94,10 @@ export class OracleService extends BasicDbService {
     bindParams: BindParameters = [],
     resultAsArray: boolean = false,
   ): AsyncGenerator {
+
+    console.log("Datenbankabfrage, SQL", sql);
+    console.log("Abfrage-Parameter:", bindParams);
+
     await this.ensureDb();
     const result = this.connection?.queryStream(sql, bindParams, {
       outFormat: resultAsArray
@@ -1161,6 +1165,11 @@ export class OracleService extends BasicDbService {
         :Berechnet_Alt_Plausibilitaet
       );
     `;
+
+
+    console.log("Datenbankabfrage, deleteSQL", deleteSql);
+    console.log("Datenbankabfrage, insertSql", insertSql);
+    // console.log("Abfrage-Parameter:", bindParams);
 
     try {
       await this.connection?.execute(

@@ -8,7 +8,7 @@ import {
 } from "./sessions";
 
 // Get logged-in user
-export const fetchUserFn = createServerFn({ method: "GET" }).handler(
+export const fetchUserFn = createServerFn({ method: "POST" }).handler(
   async () => {
     return getUserFromRequest();
   },

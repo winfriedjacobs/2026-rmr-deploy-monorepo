@@ -8,7 +8,7 @@ import type {
 import { createServerFn } from "@tanstack/react-start";
 import { authMiddleware } from "~/api/authenticate/authMiddleware";
 
-export const fetchNullwerteMessstellenForRangeServerFn = createServerFn()
+export const fetchNullwerteMessstellenForRangeServerFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     (messstellenRangeWithRegion: MessstellenRangeWithRegion) =>
@@ -29,7 +29,7 @@ export const fetchNullwerteMessstellenForRangeServerFn = createServerFn()
     );
   });
 
-export const fetchNullwerteDistanzStellenForRangeServerFn = createServerFn()
+export const fetchNullwerteDistanzStellenForRangeServerFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     (distanzstellenRangeWithRegion: DistanzstellenRangeWithRegion) =>
@@ -50,7 +50,7 @@ export const fetchNullwerteDistanzStellenForRangeServerFn = createServerFn()
     );
   });
 
-export const fetchNullwerteMessstellenForRegionServerFn = createServerFn()
+export const fetchNullwerteMessstellenForRegionServerFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator(
     (options: { messtyp: DmsOrSdm | null; region: Region | null }) => options,
@@ -79,7 +79,7 @@ export const fetchNullwerteMessstellenForRegionServerFn = createServerFn()
     );
   });
 
-export const fetchNullwerteDistanzstellenForRegionServerFn = createServerFn()
+export const fetchNullwerteDistanzstellenForRegionServerFn = createServerFn({ method: "POST" })
   .middleware([authMiddleware])
   .validator((options: { region: Region | null }) => options)
   .handler(async ({ data: { region } }) => {
