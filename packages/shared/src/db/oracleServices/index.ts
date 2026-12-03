@@ -322,7 +322,6 @@ export class OracleService extends BasicDbService {
       UNION ALL
       SELECT *
       FROM PredecessorTable
-      ORDER BY "Messstelle", "MessdatumUhrzeit"
     `;
 
     const [Messstelle, MessdatumUhrzeit] = messung;
