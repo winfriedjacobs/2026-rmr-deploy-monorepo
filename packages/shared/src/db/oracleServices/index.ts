@@ -318,10 +318,10 @@ export class OracleService extends BasicDbService {
                                                       DESC
                                   FETCH FIRST 1 ROW ONLY)
       SELECT *
-      FROM CurrentTable
+      FROM PredecessorTable
       UNION ALL
       SELECT *
-      FROM PredecessorTable
+      FROM CurrentTable
     `;
 
     const [Messstelle, MessdatumUhrzeit] = messung;
