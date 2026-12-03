@@ -256,7 +256,6 @@ export class OracleService extends BasicDbService {
       ? `SELECT "Messstelle", "MessdatumUhrzeit", "Mess-Anlass", "Bemerkungen"`
       : `SELECT *`;
     const sql = `
-      -- 
       ${selectExpression}
       FROM DMSSDM."${tableName}"
       ${sqlWhere}
@@ -316,14 +315,14 @@ export class OracleService extends BasicDbService {
                                           AND "MessdatumUhrzeit" < :MessdatumUhrzeit
                                         )
                                 ORDER BY "Messstelle" DESC, "MessdatumUhrzeit"
-                                                      DESC -- todo; remove obsolete 'BY "Messstelle" DESC'
+                                                      DESC
                                   FETCH FIRST 1 ROW ONLY)
       SELECT *
       FROM CurrentTable
       UNION ALL
       SELECT *
       FROM PredecessorTable
-      ORDER BY "Messstelle", "MessdatumUhrzeit" -- todo; remove obsolete 'BY "Messstelle"'
+      ORDER BY "Messstelle", "MessdatumUhrzeit"
     `;
 
     const [Messstelle, MessdatumUhrzeit] = messung;
@@ -606,7 +605,6 @@ export class OracleService extends BasicDbService {
                                "Bemerkungen"
                         FROM DMSSDM."DistanzMesswerte"),
            SUB_BERGSENKUNGEN_CLEAN AS (SELECT "Kilometer",
-                                              -- OLD: TRIM("MstBezeichnung_Distanz") AS "MstBezeichnung_Distanz",
                                               TRIM("Distanzmeßstelle") AS "MstBezeichnung_Distanz",
                                               "Distanz Weginformation" AS "Weg"
                                        FROM DMSSDM."Bergsenkungen")
@@ -635,7 +633,7 @@ export class OracleService extends BasicDbService {
           FETCH FIRST 1 ROW ONLY
           ) NW ON 1 = 1
         ${sqlWhere}
-      ORDER BY DM_CLEAN."Messstelle", DM_CLEAN."Datum";
+      ORDER BY DM_CLEAN."Messstelle", DM_CLEAN."Datum"
     `;
 
     try {
@@ -680,7 +678,7 @@ export class OracleService extends BasicDbService {
     const sql = `
       SELECT DISTINCT("Messstelle")
       FROM DMSSDM."${tableName}" ${sqlWhere}
-      ORDER BY "Messstelle";
+      ORDER BY "Messstelle"
     `;
 
     const iterable = this.queryStream(sql, params, true) as AsyncGenerator<
@@ -772,7 +770,7 @@ export class OracleService extends BasicDbService {
                            FROM DMSSDM."StreckenInformationen_und_Bergsenkungen"
                            WHERE "Messstelle_Zahl_DMS_SDM" = :messstelle)
       ORDER BY "Kilometer" DESC
-        FETCH FIRST 1 ROW ONLY;
+        FETCH FIRST 1 ROW ONLY
     `;
 
     const stream = this.queryStream(
@@ -801,10 +799,9 @@ export class OracleService extends BasicDbService {
         AND "Kilometer" <= (SELECT MAX("Kilometer")
                             FROM DMSSDM."StreckenInformationen_und_Bergsenkungen"
                             WHERE "Messstelle_Zahl_DMS_SDM" = :messstelleB)
-        -- Filter out NULLs and empty strings
         AND "SDM DMS Weginformation" IS NOT NULL
         AND LENGTH(TRIM("SDM DMS Weginformation")) > 0
-      ORDER BY "Kilometer";
+      ORDER BY "Kilometer"
     `;
 
     const stream = this.queryStream(
@@ -831,7 +828,7 @@ export class OracleService extends BasicDbService {
                            FROM DMSSDM."StreckenInformationen_und_Bergsenkungen"
                            WHERE "Messstelle_Zahl_DMS_SDM" = :messstelle)
       ORDER BY "Kilometer" ASC
-        FETCH FIRST 1 ROW ONLY;
+        FETCH FIRST 1 ROW ONLY
     `;
 
     const stream = this.queryStream(
@@ -988,7 +985,7 @@ export class OracleService extends BasicDbService {
 
     const sql = `
       SELECT "Messstelle"
-      FROM DMSSDM."NullwerteDMS" ${sqlWhere};
+      FROM DMSSDM."NullwerteDMS" ${sqlWhere}
     `;
 
     const stream = from(
@@ -1013,7 +1010,7 @@ export class OracleService extends BasicDbService {
     const sql = `
       SELECT * FROM DMSSDM."ProtokollDMS"
       WHERE "Messstelle" = :Messstelle
-      and TRUNC("MessdatumUhrzeit", 'MI') = TRUNC(:MessdatumUhrzeit, 'MI')  -- truncate a TIMESTAMP down to the minute ('MI').
+      and TRUNC("MessdatumUhrzeit", 'MI') = TRUNC(:MessdatumUhrzeit, 'MI')
     `;
 
     const stream = this.queryStream(
@@ -1079,7 +1076,7 @@ export class OracleService extends BasicDbService {
     const deleteSql = `
       DELETE FROM DMSSDM."ProtokollDMS"
       WHERE "Messstelle" = :Messstelle
-        AND TRUNC("MessdatumUhrzeit", 'MI') = TRUNC(:MessdatumUhrzeit, 'MI');
+        AND TRUNC("MessdatumUhrzeit", 'MI') = TRUNC(:MessdatumUhrzeit, 'MI')
      `;
 
     const insertSql = `
@@ -1163,7 +1160,7 @@ export class OracleService extends BasicDbService {
         :Berechnet_Alt_Minimalwert,
         :Berechnet_Alt_Delta,
         :Berechnet_Alt_Plausibilitaet
-      );
+      )
     `;
 
 
